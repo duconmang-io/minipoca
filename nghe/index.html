@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nghe online · Midnight Podcast</title>
+<meta name="description" content="Nghe Đọc truyện đêm khuya của VOV, Đài Hà Nội và radio trực tiếp ngay trên trình duyệt. Không cần cài đặt.">
+<meta name="theme-color" content="#141311">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="manifest" href="/nghe/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Nghe online · Midnight Podcast">
+<meta property="og:description" content="Đọc truyện đêm khuya và radio trực tiếp, ngay trên trình duyệt.">
+<meta property="og:image" content="https://minipoca.duconmang.io.vn/img/og.jpg">
+<meta property="og:url" content="https://minipoca.duconmang.io.vn/nghe/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://anchor.fm">
+<link rel="preconnect" href="https://de1.api.radio-browser.info">
+<link rel="stylesheet" href="/assets/listen.css">
+</head>
+<body class="listen-page">
+<canvas id="signal" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="/" aria-label="Midnight Podcast">
+    <img src="/img/logo.svg" alt="" width="40" height="36">
+    <span class="word"><i>p</i><i>o</i><i>d</i><i>c</i><i>a</i><i>s</i><i>t</i></span>
+  </a>
+  <nav class="links">
+    <a href="/"><span lang="vi">Trang chủ</span><span lang="en">Home</span></a>
+    <a href="/#download" class="pill-link"><span lang="vi">Tải APK</span><span lang="en">Get the APK</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <button data-set-lang="vi" aria-pressed="true">VI</button><button data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main class="listen" id="top">
+  <section class="l-head">
+    <p class="kicker mono"><span lang="vi">Nghe online · không cần cài</span><span lang="en">Listen online · nothing to install</span></p>
+    <h1>
+      <span lang="vi">Bật đài, nghe <em>truyện đêm khuya</em> ngay trên trình duyệt.</span>
+      <span lang="en">Tune in to <em>late-night stories</em> right in the browser.</span>
+    </h1>
+    <div class="l-tools">
+      <div class="tabs" role="tablist" aria-label="Nội dung">
+        <button role="tab" data-tab="truyen" aria-selected="true" aria-controls="tab-truyen"><span lang="vi">Đọc truyện</span><span lang="en">Stories</span></button>
+        <button role="tab" data-tab="dai" aria-selected="false" aria-controls="tab-dai"><span lang="vi">Đài trực tiếp</span><span lang="en">Live radio</span></button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="q" type="search" autocomplete="off" placeholder="Tìm đài, truyện, tác giả" aria-label="Tìm">
+      </label>
+    </div>
+  </section>
+
+  <section id="tab-truyen" role="tabpanel" class="panel">
+    <div id="continue" class="continue" hidden></div>
+    <div class="filters">
+      <div id="sources" class="chips" role="group" aria-label="Nguồn">
+        <button class="chip" data-source="all" aria-pressed="true"><span lang="vi">Tất cả</span><span lang="en">All</span></button>
+      </div>
+      <span id="count" class="mono count"></span>
+    </div>
+    <p id="stories-state" class="state mono"><span lang="vi">Đang dò sóng các đài…</span><span lang="en">Tuning in to the stations…</span></p>
+    <div id="series" class="series"></div>
+    <button id="more" class="btn ghost more" hidden><span lang="vi">Xem thêm</span><span lang="en">Show more</span></button>
+    <p class="credit">
+      <span lang="vi">Truyện do VOV và Đài Hà Nội phát hành qua podcast chính thức. Âm thanh phát thẳng từ máy chủ của đài, Midnight Podcast không lưu lại bản nào.</span>
+      <span lang="en">Stories are published by VOV and Hanoi Radio through their official podcasts. Audio streams straight from the broadcasters; Midnight Podcast keeps no copies.</span>
+    </p>
+  </section>
+
+  <section id="tab-dai" role="tabpanel" class="panel" hidden>
+    <p id="radio-state" class="state mono"><span lang="vi">Đang dò đài…</span><span lang="en">Scanning the dial…</span></p>
+    <div id="stations"></div>
+    <p class="credit">
+      <span lang="vi">Danh sách đài từ radio-browser.info. Một số đài thỉnh thoảng tắt sóng hoặc đổi địa chỉ.</span>
+      <span lang="en">Station list from radio-browser.info. Some stations go off air or move now and then.</span>
+    </p>
+  </section>
+</main>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <button class="sheet-x" data-close aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div id="sheet-body"></div>
+</dialog>
+
+<div id="bar" class="bar" hidden>
+  <input id="seek" class="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Vị trí">
+  <div class="bar-row">
+    <span id="b-art" class="b-art" aria-hidden="true"></span>
+    <button id="b-title" class="b-meta"><b id="b-name"></b><span id="b-sub"></span></button>
+    <div class="b-ctl">
+      <button id="b-prev" class="ic" aria-label="Kỳ trước"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 6l-9 6 9 6z"/></svg></button>
+      <button id="b-back" class="ic ep-only" aria-label="Lùi 15 giây"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15.5">15</text></svg></button>
+      <button id="b-play" class="play" aria-label="Phát"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5v14M16 5v14"/></svg><span class="spin"></span></button>
+      <button id="b-fwd" class="ic ep-only" aria-label="Tới 30 giây"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15.5">30</text></svg></button>
+      <button id="b-next" class="ic" aria-label="Kỳ sau"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z"/></svg></button>
+    </div>
+    <span id="b-time" class="b-time mono"></span>
+    <div class="b-opts">
+      <button id="b-rate" class="opt mono ep-only" aria-label="Tốc độ đọc">1×</button>
+      <button id="b-sleep" class="opt mono" aria-label="Hẹn giờ tắt"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="b-sleep-t"></span></button>
+      <div id="sleep-menu" class="menu" hidden>
+        <p class="mono"><span lang="vi">Hẹn giờ tắt</span><span lang="en">Sleep timer</span></p>
+        <button data-sleep="15">15 <span lang="vi">phút</span><span lang="en">min</span></button>
+        <button data-sleep="30">30 <span lang="vi">phút</span><span lang="en">min</span></button>
+        <button data-sleep="45">45 <span lang="vi">phút</span><span lang="en">min</span></button>
+        <button data-sleep="60">60 <span lang="vi">phút</span><span lang="en">min</span></button>
+        <button data-sleep="end" class="ep-only"><span lang="vi">Hết kỳ này</span><span lang="en">End of this part</span></button>
+        <button data-sleep="off"><span lang="vi">Tắt hẹn giờ</span><span lang="en">Off</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module" src="/assets/listen.js"></script>
+</body>
+</html>

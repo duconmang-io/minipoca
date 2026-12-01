@@ -1,0 +1,17 @@
+{
+  "name": "Midnight Podcast · Nghe online",
+  "short_name": "Midnight",
+  "description": "Đọc truyện đêm khuya và radio trực tiếp, ngay trên trình duyệt.",
+  "id": "/nghe/",
+  "start_url": "/nghe/",
+  "scope": "/nghe/",
+  "display": "standalone",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "lang": "vi",
+  "icons": [
+    {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
