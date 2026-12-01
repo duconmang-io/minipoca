@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midnight Podcast · Đọc truyện đêm khuya, radio và nhạc của bạn</title>
+<meta name="description" content="Midnight Podcast cho Android: đọc truyện đêm khuya, radio trực tiếp VOV và quốc tế, nhạc từ kênh Telegram và nhạc có sẵn trên máy. Song ngữ Việt / Anh.">
+<meta name="theme-color" content="#141311">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Midnight Podcast">
+<meta property="og:description" content="Đọc truyện đêm khuya · Radio · Nghe nhạc. Android 8.0+.">
+<meta property="og:image" content="https://minipoca.duconmang.io.vn/img/og.jpg">
+<meta property="og:url" content="https://minipoca.duconmang.io.vn/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<canvas id="signal" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Midnight Podcast">
+    <img src="img/logo.svg" alt="" width="40" height="36">
+    <span class="word"><i>p</i><i>o</i><i>d</i><i>c</i><i>a</i><i>s</i><i>t</i></span>
+  </a>
+  <nav class="links">
+    <a href="#inside"><span lang="vi">Bên trong</span><span lang="en">Inside</span></a>
+    <a href="#screens"><span lang="vi">Màn hình</span><span lang="en">Screens</span></a>
+    <a href="#specs"><span lang="vi">Thông số</span><span lang="en">Specs</span></a>
+    <a href="#download" class="pill-link"><span lang="vi">Tải về</span><span lang="en">Download</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <button data-set-lang="vi" aria-pressed="true">VI</button><button data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- the hero: two players rise, come apart, snap back together -->
+  <section id="hero" class="hero" data-phase="rise">
+    <canvas id="stage" aria-label="Máy cassette và máy CD tự tháo rời rồi lắp lại"></canvas>
+    <div id="callouts" class="callouts" aria-hidden="true"></div>
+    <div class="moon-glow" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="kicker mono">Midnight Podcast · 0.9.2 · Android</p>
+      <h1>
+        <span lang="vi">Đêm nào cũng có người <em>kể chuyện</em>.</span>
+        <span lang="en">Someone is always <em>telling a story</em> at midnight.</span>
+      </h1>
+      <p class="lede">
+        <span lang="vi">Đọc truyện đêm khuya, radio trực tiếp và nhạc của riêng bạn, gói trong một chiếc máy nghe nhạc bỏ túi.</span>
+        <span lang="en">Late-night stories, live radio and your own music, packed into one pocket player.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#download">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          <span lang="vi">Tải APK 0.9.2</span><span lang="en">Get the APK 0.9.2</span>
+        </a>
+        <a class="btn ghost" href="#inside"><span lang="vi">Xem bên trong</span><span lang="en">Look inside</span></a>
+      </div>
+      <p class="meta mono">Android 8.0+ · arm64 · 11,8 MB</p>
+    </div>
+
+    <div class="hero-hud mono" aria-live="off">
+      <span class="dot"></span><span id="status"><span lang="vi">Đang lên dây cót</span><span lang="en">Winding up</span></span>
+      <span id="meter" class="meter"><i></i></span>
+      <button id="replay" class="replay" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+        <span lang="vi">Tháo lại</span><span lang="en">Again</span>
+      </button>
+    </div>
+    <div class="scroll-cue mono" aria-hidden="true"><span lang="vi">Cuộn để mở máy</span><span lang="en">Scroll to open</span></div>
+  </section>
+
+  <!-- the parts list: every feature as a component -->
+  <section id="inside" class="inside">
+    <header class="sec-head reveal">
+      <p class="mono label"><b>01</b> <span lang="vi">Danh sách linh kiện</span><span lang="en">Parts list</span></p>
+      <h2><span lang="vi">Ba chiếc máy trong một app.</span><span lang="en">Three players in one app.</span></h2>
+      <p class="sub"><span lang="vi">Mỗi phần là một linh kiện riêng. Chọn tiếng Việt thì nghe đài và truyện Việt, chọn tiếng Anh thì app đổi sang đài và truyện tiếng Anh.</span><span lang="en">Each part does one job. Pick Vietnamese for Vietnamese radio and stories; switch to English and the app swaps in English stations and story podcasts.</span></p>
+    </header>
+
+    <article class="part reveal" style="--c: var(--p)">
+      <div class="part-copy">
+        <p class="mono pn">P/N MP-01 · <span lang="vi">Đầu đọc truyện</span><span lang="en">Story deck</span></p>
+        <h3><span lang="vi">Đọc truyện đêm khuya</span><span lang="en">Late-night stories</span></h3>
+        <p><span lang="vi">Truyện xếp theo chương trình, rồi theo truyện, rồi theo từng kỳ. Màn đọc có sóng AM chạy theo giọng người đọc, thang dò FM và con dấu ON AIR.</span><span lang="en">Stories are grouped by programme, then story, then episode. The reader shows an AM wave that follows the narrator's voice, an FM dial and an ON AIR stamp.</span></p>
+        <ul class="ticks">
+          <li><span lang="vi">Nhớ chỗ đang nghe của từng kỳ</span><span lang="en">Remembers where you stopped in every episode</span></li>
+          <li><span lang="vi">Hẹn giờ 15 / 30 / 45 / 60 phút hoặc hết kỳ, nhỏ dần rồi tắt</span><span lang="en">Sleep timer: 15 / 30 / 45 / 60 min or end of episode, fades out</span></li>
+          <li><span lang="vi">Tốc độ đọc 0,8–1,5×</span><span lang="en">Reading speed 0.8–1.5×</span></li>
+          <li lang="en">12 English story podcasts: Sleepy, Selected Shorts, The Moth, Classic Tales…</li>
+        </ul>
+      </div>
+      <figure class="phone"><video data-clip muted loop playsinline preload="none" poster="media/truyen.jpg" src="media/truyen.mp4"></video></figure>
+    </article>
+
+    <article class="part flip reveal" style="--c: var(--o)">
+      <div class="part-copy">
+        <p class="mono pn">P/N MP-02 · <span lang="vi">Bộ thu sóng</span><span lang="en">Tuner</span></p>
+        <h3><span lang="vi">Radio trực tiếp</span><span lang="en">Live radio</span></h3>
+        <p><span lang="vi">VOV1 đến VOV5, VOV Giao thông, Đài Hà Nội, phát luồng HLS trực tiếp. Có cả podcast chính thức của đài.</span><span lang="en">32 English stations over HTTPS: BBC World Service, Radio 4, NPR, WNYC, CBC, ABC, KEXP, KCRW, Radio Paradise, SomaFM and more.</span></p>
+        <ul class="ticks">
+          <li><span lang="vi">Chế độ tiếng Anh: 32 đài BBC, NPR, CBC, ABC, KEXP…</span><span lang="en">Vietnamese mode: VOV1–5, VOV Traffic, Hanoi Radio</span></li>
+          <li><span lang="vi">Phát nền, điều khiển trên màn hình khoá</span><span lang="en">Background playback with lock-screen controls</span></li>
+          <li><span lang="vi">Tai nghe Bluetooth và nút trên tai nghe</span><span lang="en">Bluetooth headsets and their buttons</span></li>
+        </ul>
+      </div>
+      <figure class="phone"><video data-clip muted loop playsinline preload="none" poster="media/radio.jpg" src="media/radio.mp4"></video></figure>
+    </article>
+
+    <article class="part reveal" style="--c: var(--d)">
+      <div class="part-copy">
+        <p class="mono pn">P/N MP-03 · <span lang="vi">Mâm nhạc</span><span lang="en">Music deck</span></p>
+        <h3><span lang="vi">Nghe nhạc</span><span lang="en">Music</span></h3>
+        <p><span lang="vi">Nhạc từ kênh Telegram, và giờ thêm nhạc có sẵn trên máy: app quét thiết bị, xếp bài vào thư mục theo thẻ thể loại, bài không có thẻ vào mục Tổng hợp.</span><span lang="en">Music from a Telegram channel, and now the music already on your phone: the app scans the device, files songs into folders by genre tag, and anything untagged goes to General.</span></p>
+        <ul class="ticks">
+          <li><span lang="vi">Phổ âm thanh thật: FFT 1024 điểm, 40 dải, 7 màu</span><span lang="en">A real spectrum: 1024-point FFT, 40 bands, 7 colours</span></li>
+          <li><span lang="vi">MP3, FLAC, M4A, OGG, WAV; phát ngay khi đang tải</span><span lang="en">MP3, FLAC, M4A, OGG, WAV; plays while it downloads</span></li>
+          <li><span lang="vi">Tìm kiếm, yêu thích, ngẫu nhiên, lặp lại</span><span lang="en">Search, favourites, shuffle, repeat</span></li>
+        </ul>
+      </div>
+      <figure class="phone"><video data-clip muted loop playsinline preload="none" poster="media/nhac.jpg" src="media/nhac.mp4"></video></figure>
+    </article>
+
+    <article class="part flip reveal" style="--c: var(--c4)">
+      <div class="part-copy">
+        <p class="mono pn">P/N MP-04 · <span lang="vi">Công tắc ngôn ngữ</span><span lang="en">Language switch</span></p>
+        <h3><span lang="vi">Song ngữ, đổi là đổi luôn nội dung</span><span lang="en">Two languages, two line-ups</span></h3>
+        <p><span lang="vi">Gạt VI | EN là giao diện, danh sách đài và kho truyện cùng đổi theo, không cần mở lại app. Phần nhạc giữ nguyên.</span><span lang="en">Flip VI | EN and the interface, the station list and the story shelf all change at once, no restart. Your music stays as it is.</span></p>
+      </div>
+      <figure class="phone"><video data-clip muted loop playsinline preload="none" poster="media/ngonngu.jpg" src="media/ngonngu.mp4"></video></figure>
+    </article>
+  </section>
+
+  <section id="screens" class="screens">
+    <header class="sec-head reveal">
+      <p class="mono label"><b>02</b> <span lang="vi">Mọi màn hình</span><span lang="en">Every screen</span></p>
+      <h2><span lang="vi">Điện thoại, máy gập, ô tô.</span><span lang="en">Phone, foldable, car.</span></h2>
+      <p class="sub"><span lang="vi">Bố cục tự đổi theo màn hình: điện thoại dọc, xoay ngang, máy gập và tablet, màn hình ô tô với nút to và chữ lớn.</span><span lang="en">The layout follows the screen: portrait phone, landscape, foldables and tablets, and a car head unit with big buttons and big type.</span></p>
+    </header>
+    <div class="screen-grid">
+      <figure class="wide reveal"><video data-clip muted loop playsinline preload="none" poster="media/car.jpg" src="media/car.mp4"></video><figcaption class="mono"><span lang="vi">Chế độ lái xe</span><span lang="en">Driving mode</span></figcaption></figure>
+      <figure class="square reveal"><video data-clip muted loop playsinline preload="none" poster="media/fold.jpg" src="media/fold.mp4"></video><figcaption class="mono"><span lang="vi">Máy gập · tablet</span><span lang="en">Foldable · tablet</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="specs" class="specs">
+    <header class="sec-head reveal">
+      <p class="mono label"><b>03</b> <span lang="vi">Thông số</span><span lang="en">Specifications</span></p>
+      <h2><span lang="vi">Ghi trên nắp sau.</span><span lang="en">Printed on the back cover.</span></h2>
+    </header>
+    <dl class="spec-sheet reveal">
+      <div><dt><span lang="vi">Hệ điều hành</span><span lang="en">System</span></dt><dd>Android 8.0+ · arm64-v8a</dd></div>
+      <div><dt><span lang="vi">Phiên bản</span><span lang="en">Version</span></dt><dd>0.9.2 (11)</dd></div>
+      <div><dt><span lang="vi">Phát nền</span><span lang="en">Playback</span></dt><dd><span lang="vi">Media3, thông báo và màn hình khoá, Bluetooth</span><span lang="en">Media3, notification and lock screen, Bluetooth</span></dd></div>
+      <div><dt><span lang="vi">Nguồn truyện</span><span lang="en">Stories</span></dt><dd><span lang="vi">Kênh Telegram + podcast chính thức</span><span lang="en">12 English podcasts by RSS</span></dd></div>
+      <div><dt><span lang="vi">Nguồn đài</span><span lang="en">Stations</span></dt><dd><span lang="vi">VOV, Đài Hà Nội (HLS)</span><span lang="en">32 English stations (HTTPS)</span></dd></div>
+      <div><dt><span lang="vi">Nhạc</span><span lang="en">Music</span></dt><dd><span lang="vi">Telegram hoặc nhạc trên máy, xếp theo thể loại</span><span lang="en">Telegram or on-device, filed by genre</span></dd></div>
+      <div><dt><span lang="vi">Định dạng</span><span lang="en">Formats</span></dt><dd>MP3 · FLAC · M4A · OGG · WAV</dd></div>
+      <div><dt><span lang="vi">Hẹn giờ tắt</span><span lang="en">Sleep timer</span></dt><dd><span lang="vi">15 / 30 / 45 / 60 phút · hết kỳ</span><span lang="en">15 / 30 / 45 / 60 min · end of episode</span></dd></div>
+      <div><dt><span lang="vi">Tốc độ đọc</span><span lang="en">Speed</span></dt><dd>0,8 – 1,5×</dd></div>
+      <div><dt><span lang="vi">Phổ nhạc</span><span lang="en">Spectrum</span></dt><dd>FFT 1024 · 40 <span lang="vi">dải</span><span lang="en">bands</span> · 7 <span lang="vi">màu</span><span lang="en">colours</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="download" class="download">
+    <div class="dl-card reveal">
+      <img class="dl-moon" src="img/logo.svg" alt="" width="200" height="182">
+      <p class="mono label"><b>04</b> <span lang="vi">Tải về</span><span lang="en">Download</span></p>
+      <h2><span lang="vi">Cài lên máy, tắt đèn, bật đài.</span><span lang="en">Install, turn off the light, tune in.</span></h2>
+      <a class="btn primary big" href="download/MidnightPodcast-0.9.2-arm64.apk" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        <span lang="vi">Tải APK · 0.9.2</span><span lang="en">Download APK · 0.9.2</span>
+      </a>
+      <p class="meta mono">MidnightPodcast-0.9.2-arm64.apk · Android 8.0+ · 11,8 MB</p>
+      <ol class="steps">
+        <li><span lang="vi">Mở file APK vừa tải trên điện thoại.</span><span lang="en">Open the downloaded APK on your phone.</span></li>
+        <li><span lang="vi">Nếu máy hỏi, cho phép trình duyệt cài ứng dụng.</span><span lang="en">If asked, allow your browser to install apps.</span></li>
+        <li><span lang="vi">Mở Midnight Podcast, chọn VI hoặc EN.</span><span lang="en">Open Midnight Podcast and pick VI or EN.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© 2026 Midnight Podcast</span>
+  <a href="https://duconmang.io.vn">duconmang.io.vn</a>
+  <span lang="vi">Hai chiếc máy ở đầu trang dựng hoàn toàn bằng mã (three.js).</span><span lang="en">The two players up top are built entirely in code (three.js).</span>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
