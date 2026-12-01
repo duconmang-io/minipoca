@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://anchor.fm">
 <link rel="preconnect" href="https://audio-lss.vov.vn">
-<link rel="stylesheet" href="/assets/listen.css?v=30bbd621c7">
+<link rel="stylesheet" href="/assets/listen.css?v=1c6f3d2bf8">
 </head>
 <body class="listen-page">
 <canvas id="signal" aria-hidden="true"></canvas>
@@ -105,6 +105,15 @@
     <span id="b-time" class="b-time mono"></span>
     <div class="b-opts">
       <button id="b-rate" class="opt mono ep-only" aria-label="Tốc độ đọc">1×</button>
+      <button id="b-loud" class="opt mono" aria-label="Tăng âm lượng"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="b-loud-t"></span></button>
+      <div id="loud-menu" class="menu" hidden>
+        <p class="mono"><span lang="vi">Tăng âm lượng</span><span lang="en">Loudness boost</span></p>
+        <button data-loud="0"><span lang="vi">Tắt</span><span lang="en">Off</span></button>
+        <button data-loud="4">+4 dB</button>
+        <button data-loud="8">+8 dB</button>
+        <button data-loud="12">+12 dB</button>
+        <p id="loud-note" class="note" hidden></p>
+      </div>
       <button id="b-sleep" class="opt mono" aria-label="Hẹn giờ tắt"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="b-sleep-t"></span></button>
       <div id="sleep-menu" class="menu" hidden>
         <p class="mono"><span lang="vi">Hẹn giờ tắt</span><span lang="en">Sleep timer</span></p>
@@ -120,6 +129,6 @@
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script type="module" src="/assets/listen.js?v=47ecb041b9"></script>
+<script type="module" src="/assets/listen.js?v=e1f22c6739"></script>
 </body>
 </html>
