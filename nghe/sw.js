@@ -1,6 +1,6 @@
 // Keeps the /nghe shell (page, script, styles, fonts, icons) so the installed app opens without a network.
 // Network first, so a new deploy shows up at once; audio, streams and the feeds are never touched here.
-const CACHE = 'nghe-mx44omhy';
+const CACHE = 'nghe-mx44qtuh';
 const SHELL = ['/nghe/', '/assets/listen.js', '/assets/listen.css', '/img/logo.svg', '/img/icon-192.png', '/img/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -17,7 +17,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || req.headers.has('range')) return;
   if (!/^\/(nghe\/|assets\/|img\/)/.test(url.pathname)) return;
   e.respondWith(
-    fetch(req)
+    // ask the server every time (a cheap revalidation), fall back to the kept copy offline
+    fetch(new Request(req.url, {cache: 'no-cache', credentials: 'same-origin'}))
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
