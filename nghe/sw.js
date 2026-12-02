@@ -1,6 +1,6 @@
 // Keeps the /nghe shell (page, script, styles, fonts, icons) so the installed app opens without a network.
 // Network first, so a new deploy shows up at once; audio, streams and the feeds are never touched here.
-const CACHE = 'nghe-mx4cus9c';
+const CACHE = 'nghe-mx5zk8i5';
 const SHELL = ['/nghe/', '/assets/listen.js', '/assets/listen.css', '/img/logo.svg', '/img/icon-192.png', '/img/icon-512.png'];
 
 self.addEventListener('install', (e) => {
